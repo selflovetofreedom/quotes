@@ -76,7 +76,7 @@ def main():
     print(f"Posting {row['image']} -> {url}")
     check_image(url)
 
-    post_id = publish(url, row["caption"])
+    post_id = publish(url, row["caption"].replace("\r\n", "\n"))
     print(f"Published. Post id: {post_id}")
 
     # Only mark as posted after a successful publish
